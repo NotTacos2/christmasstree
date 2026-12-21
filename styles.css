@@ -11,6 +11,7 @@ body {
     font-family: 'Goudy Bookletter 1911', serif;
     align-items: center;
     text-align: center;
+    background-image: url("assets/background.jpg"); /* Credits: Kaleb da Silva Pereira */
 }
 
 h1 {
