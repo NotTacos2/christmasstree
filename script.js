@@ -8,8 +8,8 @@ const firebaseConfig = {
   appId: "1:220168725430:web:f89467930ccb190f76d717"
 };
 
-firebaseConfig.initializeApp(firebaseConfig);
-const notebook = firebaseConfig.databaseURL().ref("gifts");
+firebase.initializeApp(firebaseConfig);
+const notebook = firebase.database().ref("gifts");
 
 const tree = document.getElementById("tree");
 const count = document.getElementById("count");
@@ -36,12 +36,12 @@ let placing = false;
 
 function showGift(gift) {
   const image = document.createElement("img");
-  image.src = gift.picture;
+  image.src = "assets/" + gift.picture;
   image.className = "gift";
   image.style.left = gift.x + "%";
   image.style.top = gift.y + "%";
 
-  image.addEventListener("click", function() {
+  image.addEventListener("click", function () {
     readGift.src = gift.picture;
     readMessage.textContent = gift.message;
     readName.textContent = "from " + gift.name;
@@ -54,7 +54,11 @@ function showGift(gift) {
   count.textContent = "gifts: " + giftCount;
 }
 
-hangButton.addEventListener("click", function() {
+notebook.on("child_added", function (snapshot) {
+  showGift(snapshot.val());
+});
+
+hangButton.addEventListener("click", function () {
   placing = true;
   tree.classList.add("placing");
   hint.hidden = false;
@@ -72,7 +76,7 @@ function stopPlacing() {
 
 cancelButton.addEventListener("click", stopPlacing);
 
-tree.addEventListener("click", function(event) {
+tree.addEventListener("click", function (event) {
   if (!placing) return;
 
   const box = tree.getBoundingClientRect();
@@ -81,4 +85,28 @@ tree.addEventListener("click", function(event) {
 
   stopPlacing();
   writeBox.showModal();
+});
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const picture = form.querySelector("input[name='gift']:checked").value;
+
+  notebook.push({
+    name: nameInput.value.trim(),
+    message: messageInput.value.trim(),
+    picture: picture,
+    x: tapX,
+    y: tapY
+  });
+
+  messageInput.value = "";
+  writeBox.close();
+});
+
+formCancel.addEventListener("click", function () {
+  writeBox.close();
+});
+
+closeButton.addEventListener("click", function () {
+  readBox.close();
 });
