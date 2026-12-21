@@ -7,3 +7,5 @@ Go to the website, press leave a gift, click any position you want your gift on 
 ## Credits:
 - Background - Kaleb da Silva Pereira
 
+## Showcase
+![Showcase of the website](christmasshowcase.png)
